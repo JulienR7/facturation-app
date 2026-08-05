@@ -1,0 +1,16 @@
+# Dépendances Node.js
+node_modules/
+npm-debug.log
+
+# Dossier des PDF générés (Volume Docker)
+output/*.pdf
+!output/.gitkeep
+
+# Fichiers d'environnement et logs
+.env
+*.log
+
+# Fichiers système & IDE
+.DS_Store
+.vscode/
+Thumbs.db

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: facturation_db
+    restart: always
+    environment:
+      POSTGRES_USER: user_facture
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: facturation_db
+    ports:
+      - "5432:5432" # Permet de s'y connecter avec un client externe (ex: DBeaver, TablePlus)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Application Node.js (Express + Puppeteer)
+  app:
+    build: .
+    container_name: facturation_node
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    volumes:
+      - ./output:/app/output
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgres://user_facture:secretpassword@db:5432/facturation_db
+    restart: unless-stopped
+
+# Volume géré par Docker pour persister la base Postgres
+volumes:
+  postgres_data:
