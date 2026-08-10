@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture <%= facture.num_facture %></title>
+    <style>
+        <%- cssContenu %>
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div class="title">FACTURE</div>
+            <p><strong>N° <%= facture.num_facture %></strong></p>
+            <p>Date d'émission : <%= new Date(facture.dateEmission).toLocaleDateString('fr-FR') %></p>
+        </div>
+        <div style="text-align: right;">
+            <!-- Vos infos d'entreprise (Micro-entreprise) -->
+            <strong>Votre Nom / Entreprise</strong><br>
+            SIRET : En cours d'immatriculation<br>
+            Marseille, France
+        </div>
+    </div>
+
+    <div class="details">
+        <div>
+            <strong>Émetteur :</strong>
+            <p>Votre Prénom Nom<br>ju7@Kok0ro</p>
+        </div>
+        <div style="text-align: right;">
+            <strong>Facturé à :</strong>
+            <p>Client Exemple<br>Fait à : <%= facture.lieu %></p>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Désignation de la prestation (Mission du <%= new Date(facture.dateMission).toLocaleDateString('fr-FR') %>)</th>
+                <th style="text-align: right; width: 150px;">Total HT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><%= facture.intitule %></td>
+                <td style="text-align: right;"><%= facture.getFormattedMontant() %> </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        <p>Total Net à payer : <span class="total-amount"><%= facture.getFormattedMontant() %> </span></p>
+        <p style="font-size: 12px; font-style: italic;">TVA non applicable, art. 293 B du CGI</p>
+    </div>
+
+    <div class="footer">
+        Dispositif d'auto-entrepreneur — Facture générée automatiquement via facturation-app.
+    </div>
+
+</body>
+</html>

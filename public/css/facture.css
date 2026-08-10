@@ -1,0 +1,16 @@
+/* templates/facture.css */
+body { 
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    color: #333; 
+    margin: 30px; 
+    line-height: 1.4; 
+}
+.header { display: flex; justify-content: space-between; margin-bottom: 50px; }
+.title { font-size: 24px; font-weight: bold; color: #1a365d; }
+.details { margin-bottom: 30px; display: flex; justify-content: space-between; }
+table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+th { background-color: #f7fafc; border-bottom: 2px solid #e2e8f0; text-align: left; padding: 12px; }
+td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+.total-box { margin-top: 40px; text-align: right; font-size: 18px; }
+.total-amount { font-size: 22px; font-weight: bold; color: #1a365d; }
+.footer { position: fixed; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 11px; color: #718096; }
